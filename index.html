@@ -7,6 +7,9 @@
     <meta property="og:description" content="Creative and technical projects - Universe, History of Science, Game, Interactive Book, and more." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta charset="utf-8" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;700;900&display=swap" rel="stylesheet">
@@ -64,7 +67,32 @@
         justify-content: space-between;
       }
 
-      .logo { width: 50px; height: auto; }
+      /* Logo - same layered "glitch" effect as kaidit.info */
+      .logo-link { text-decoration: none; }
+      .logo-container {
+        position: relative;
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .logo { position: absolute; width: 50px; height: auto; }
+      .logo-red {
+        filter: brightness(1.2) sepia(1) saturate(5) hue-rotate(-30deg);
+        opacity: 0.6;
+        transform: translate(2px, 1px);
+        mix-blend-mode: screen;
+      }
+      .logo-blue {
+        filter: brightness(1.2) sepia(1) saturate(5) hue-rotate(180deg);
+        opacity: 0.5;
+        transform: translate(-2px, -1px);
+        mix-blend-mode: screen;
+      }
+      .logo-main { z-index: 10; filter: drop-shadow(rgba(0, 0, 0, 0.2) 0px 0px 3px); }
+      .logo-container:hover .logo-red { transform: translate(3px, 2px); transition: transform 0.3s; }
+      .logo-container:hover .logo-blue { transform: translate(-3px, -2px); transition: transform 0.3s; }
 
       .card-heading {
         font-size: 24px;
@@ -304,8 +332,12 @@
     <!-- Navigation - Exact match to main site -->
     <div class="navbar-container">
       <div class="navbar">
-        <a href="https://kaidit.info">
-          <span class="card-heading"><img src="https://kaidit.info/public/playground_assets/Kaidlogo.png" alt="Kaid Logo" class="logo" /></span>
+        <a href="https://kaidit.info" class="logo-link">
+          <div class="logo-container">
+            <img src="https://kaidit.info/public/playground_assets/Kaidlogo.png" alt="" class="logo logo-red" />
+            <img src="https://kaidit.info/public/playground_assets/Kaidlogo.png" alt="" class="logo logo-blue" />
+            <img src="https://kaidit.info/public/playground_assets/Kaidlogo.png" alt="Kaid Logo" class="logo logo-main" />
+          </div>
         </a>
         <div class="nav-links">
           <a href="https://kaidit.info/experience.html">Experience</a>
